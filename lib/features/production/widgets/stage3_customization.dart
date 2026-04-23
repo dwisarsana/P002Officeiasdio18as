@@ -3,14 +3,14 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/mock/mock_bathroom_styles.dart';
-import 'package:bathroom_ai/mock/mock_decor_types.dart';
-import 'package:bathroom_ai/widgets/wave_animated_button.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
+import 'package:office_ai/mock/mock_office_styles.dart';
+import 'package:office_ai/mock/mock_decor_types.dart';
+import 'package:office_ai/widgets/wave_animated_button.dart';
 
 class Stage3Customization extends StatefulWidget {
   final List<DecorType> waterTypes;
-  final BathroomStyle? selectedStyle;
+  final OfficeStyle? selectedStyle;
   final File? originalImage;
   final Function(DecorType, String, String, double, String) onGenerate;
 
@@ -28,13 +28,13 @@ class Stage3Customization extends StatefulWidget {
 
 class _Stage3CustomizationState extends State<Stage3Customization>
     with TickerProviderStateMixin {
-  String _selectedWall = 'Zellige Tiles';
-  String _selectedVanity = 'Floating Oak';
+  String _selectedDesk = 'Wooden Desk';
+  String _selectedSeating = 'Ergonomic Chair';
   String _selectedFixture = 'Brushed Gold';
   String _selectedShape = 'Backlit Round'; // Renaming back for UI compatibility
-  String _selectedLighting = 'Morning Spa';
+  String _selectedLighting = 'Natural Light';
   double _naturalLight = 0.85;
-  final Set<String> _selectedAccessories = {'Rain Shower'};
+  final Set<String> _selectedAccessories = {'Whiteboard'};
   bool _showSummary = false;
   late DecorType _selectedWater;
 
@@ -42,28 +42,28 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   late AnimationController _waterWaveController;
   late TextEditingController _promptController;
 
-  final List<TileOption> _walls = [
-    const TileOption('Zellige Tiles', Color(0xFFF1F0EB), Icons.grid_4x4_rounded),
-    const TileOption('Subway Tiles', Color(0xFFFFFFFF), Icons.view_comfy_rounded),
-    const TileOption('White Marble', Color(0xFFE5E7EB), Icons.layers_rounded),
-    const TileOption('Raw Concrete', Color(0xFF94A3B8), Icons.texture_rounded),
-    const TileOption('Green Slate', Color(0xFF166534), Icons.window_rounded),
-    const TileOption('Terrazzo', Color(0xFFD4D4D8), Icons.grain_rounded),
+  final List<OptionItem> _desks = [
+    const OptionItem('Wooden Desk', Color(0xFFD4A574), Icons.table_restaurant_rounded),
+    const OptionItem('Glass Desk', Color(0xFFE5E7EB), Icons.check_box_outline_blank_rounded),
+    const OptionItem('Standing Desk', Color(0xFF94A3B8), Icons.unfold_more_rounded),
+    const OptionItem('Executive Desk', Color(0xFF523B2A), Icons.weekend_rounded),
+    const OptionItem('Minimalist Desk', Color(0xFFF8FAFC), Icons.minimize_rounded),
+    const OptionItem('L-Shaped Desk', Color(0xFF0F172A), Icons.square_foot_rounded),
   ];
 
-  final List<TileOption> _vanities = [
-    const TileOption('Floating Oak', Color(0xFFD4A574), Icons.reorder_rounded),
-    const TileOption('Vintage Walnut', Color(0xFF523B2A), Icons.weekend_rounded),
-    const TileOption('Minimalist White', Color(0xFFF8FAFC), Icons.minimize_rounded),
-    const TileOption('Stone Pedestal', Color(0xFF64748B), Icons.album_rounded),
-    const TileOption('Matte Black', Color(0xFF0F172A), Icons.square_rounded),
+  final List<OptionItem> _seating = [
+    const OptionItem('Ergonomic Chair', Color(0xFF0F172A), Icons.chair_alt_rounded),
+    const OptionItem('Executive Chair', Color(0xFF523B2A), Icons.chair_rounded),
+    const OptionItem('Mesh Task Chair', Color(0xFF94A3B8), Icons.event_seat_rounded),
+    const OptionItem('Lounge Sofa', Color(0xFFD4A574), Icons.weekend_rounded),
+    const OptionItem('Drafting Stool', Color(0xFF166534), Icons.trip_origin_rounded),
   ];
 
-  final List<TileOption> _fixtures = [
-    const TileOption('Brushed Gold', Color(0xFFC9A252), Icons.generating_tokens_rounded),
-    const TileOption('Matte Black', Color(0xFF1E293B), Icons.circle_rounded),
-    const TileOption('Chrome', Color(0xFFCBD5E1), Icons.blur_on_rounded),
-    const TileOption('Rose Gold', Color(0xFFE5A1A1), Icons.favorite_rounded),
+  final List<OptionItem> _fixtures = [
+    const OptionItem('Brushed Gold', Color(0xFFC9A252), Icons.generating_tokens_rounded),
+    const OptionItem('Matte Black', Color(0xFF1E293B), Icons.circle_rounded),
+    const OptionItem('Chrome', Color(0xFFCBD5E1), Icons.blur_on_rounded),
+    const OptionItem('Rose Gold', Color(0xFFE5A1A1), Icons.favorite_rounded),
   ];
 
   final List<_ShapeOption> _shapes = [
@@ -74,22 +74,22 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   ];
 
   final List<LightingOption> _lighting = [
-    const LightingOption('Morning Spa', Color(0xFFBAE6FD), Icons.wb_sunny_rounded),
-    const LightingOption('Candlelight', Color(0xFFFDE68A), Icons.local_fire_department_rounded),
+    const LightingOption('Natural Light', Color(0xFFBAE6FD), Icons.wb_sunny_rounded),
+    const LightingOption('Warm LED', Color(0xFFFDE68A), Icons.lightbulb_rounded),
     const LightingOption('Bright Daylight', Color(0xFFF1F5F9), Icons.light_mode_rounded),
-    const LightingOption('Evening Glow', Color(0xFFFDBA74), Icons.wb_twilight_rounded),
+    const LightingOption('Studio Light', Color(0xFFFDBA74), Icons.highlight_rounded),
     const LightingOption('Neon Accent', Color(0xFFC4B5FD), Icons.auto_awesome_rounded),
   ];
 
   final List<_AccessoryOption> _accessories = [
-    _AccessoryOption('Dual Vanity', Icons.face_rounded, const Color(0xFF9B6FAB)),
-    _AccessoryOption('Heated Floor', Icons.whatshot_rounded, const Color(0xFFF97316)),
-    _AccessoryOption('Steam Shower', Icons.cloud_rounded, const Color(0xFF06B6D4)),
-    _AccessoryOption('Towel Warmer', Icons.dry_cleaning_rounded, const Color(0xFF8B5CF6)),
+    _AccessoryOption('Whiteboard', Icons.edit_note_rounded, const Color(0xFF9B6FAB)),
+    _AccessoryOption('Bookshelf', Icons.book_rounded, const Color(0xFFF97316)),
+    _AccessoryOption('Filing Cabinet', Icons.inventory_2_rounded, const Color(0xFF06B6D4)),
+    _AccessoryOption('Corkboard', Icons.push_pin_rounded, const Color(0xFF8B5CF6)),
     _AccessoryOption('LED Strips', Icons.light_rounded, const Color(0xFFFBBF24)),
     _AccessoryOption('Indoor Plants', Icons.eco_rounded, const Color(0xFF166534)),
-    _AccessoryOption('Aromatherapy', Icons.spa_rounded, const Color(0xFF10B981)),
-    _AccessoryOption('Rain Shower', Icons.water_rounded, const Color(0xFF0369A1)),
+    _AccessoryOption('Coffee Machine', Icons.coffee_rounded, const Color(0xFF10B981)),
+    _AccessoryOption('Dual Monitors', Icons.monitor_rounded, const Color(0xFF0369A1)),
   ];
 
   @override
@@ -116,10 +116,10 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         ? "high-end fixtures"
         : _selectedAccessories.join(", ");
 
-    return "A luxury $styleStr bathroom interior. "
-        "Walls: elegant $_selectedWall. "
-        "Vanity: $_selectedVanity with a $_selectedShape mirror. "
-        "All hardware and faucets: high-end $_selectedFixture finish. "
+    return "A luxury $styleStr office interior. "
+        "Workspace: elegant $_selectedDesk. "
+        "Seating: comfortable $_selectedSeating setup. "
+        "Accessories and fixtures: high-end $_selectedFixture finish. "
         "The palette is inspired by ${_selectedWater.name} with ${(_naturalLight * 100).toInt()}% soft natural sunlight. "
         "Featuring $accessoriesStr. Ultra-realistic, 8k resolution, cinematic lighting.";
   }
@@ -196,7 +196,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
               color: Color(0xFF1E293B),
             ),
             decoration: InputDecoration(
-              hintText: "Describe your dream bathroom...",
+              hintText: "Describe your dream office...",
               hintStyle: TextStyle(color: Colors.grey[400]),
               border: InputBorder.none,
               contentPadding: EdgeInsets.zero,
@@ -370,7 +370,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
             const Positioned(
               bottom: 40,
               child: Text(
-                "Your Original Bathroom",
+                "Your Original Office",
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -394,7 +394,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Customize\nYour Bathroom",
+                  "Customize\nYour Office",
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
@@ -415,7 +415,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    "${_selectedAccessories.length} fixtures • $_selectedVanity",
+                    "${_selectedAccessories.length} fixtures • $_selectedSeating",
                     style: TextStyle(
                       color: AppColors.crystalAquaBlue.withValues(alpha: 0.7),
                       fontSize: 11,
@@ -472,8 +472,8 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                       ),
                     ),
 
-                    // Tile pattern overlay
-                    Container(color: _getTileColor().withValues(alpha: 0.1)),
+                    // Desk color overlay
+                    Container(color: _getDeskColor().withValues(alpha: 0.1)),
 
                     // Water wave animation
                     AnimatedBuilder(
@@ -583,24 +583,24 @@ class _Stage3CustomizationState extends State<Stage3Customization>
 
         const SizedBox(height: 24),
 
-        // ============ WALL MATERIAL ============
+        // ============ DESK STYLE ============
         _buildSection(
           icon: Icons.layers_rounded,
-          title: "Wall Material",
-          subtitle: _selectedWall,
+          title: "Desk Style",
+          subtitle: _selectedDesk,
           child: SizedBox(
             height: 100,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              itemCount: _walls.length,
+              itemCount: _desks.length,
               separatorBuilder: (_, __) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
-                final wall = _walls[index];
-                final isSelected = _selectedWall == wall.name;
+                final wall = _desks[index];
+                final isSelected = _selectedDesk == wall.name;
                 return _buildGenericCard(wall, isSelected, (name) {
                   setState(() {
-                    _selectedWall = name;
+                    _selectedDesk = name;
                     _updatePrompt();
                   });
                 });
@@ -614,21 +614,21 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         // ============ VANITY STYLE ============
         _buildSection(
           icon: Icons.reorder_rounded,
-          title: "Vanity Style",
-          subtitle: _selectedVanity,
+          title: "Seating Style",
+          subtitle: _selectedSeating,
           child: SizedBox(
             height: 100,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              itemCount: _vanities.length,
+              itemCount: _seating.length,
               separatorBuilder: (_, __) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
-                final vanity = _vanities[index];
-                final isSelected = _selectedVanity == vanity.name;
+                final vanity = _seating[index];
+                final isSelected = _selectedSeating == vanity.name;
                 return _buildGenericCard(vanity, isSelected, (name) {
                   setState(() {
-                    _selectedVanity = name;
+                    _selectedSeating = name;
                     _updatePrompt();
                   });
                 });
@@ -752,7 +752,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         // ============ ACCESSORIES ============
         _buildSection(
           icon: Icons.extension_rounded,
-          title: "Bathroom Luxury Details",
+          title: "Office Luxury Details",
           subtitle: "${_selectedAccessories.length} selected",
           child: _buildAccessoriesGrid(),
         ),
@@ -850,7 +850,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                     ),
                   ),
                 ),
-                Container(color: _getTileColor().withValues(alpha: 0.08)),
+                Container(color: _getDeskColor().withValues(alpha: 0.08)),
                 AnimatedBuilder(
                   animation: _waterWaveController,
                   builder: (context, _) {
@@ -885,7 +885,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        "$_selectedVanity • $_selectedWall",
+                        "$_selectedSeating • $_selectedDesk",
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
                           fontWeight: FontWeight.w600,
@@ -935,14 +935,14 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         // Summary Items
         _SummaryItem(
           icon: Icons.layers_rounded,
-          label: "Wall material",
-          value: _selectedWall,
+          label: "Desk Style",
+          value: _selectedDesk,
           color: const Color(0xFF6366F1),
         ),
         _SummaryItem(
           icon: Icons.reorder_rounded,
           label: "Vanity style",
-          value: _selectedVanity,
+          value: _selectedSeating,
           color: const Color(0xFF8B5CF6),
         ),
         _SummaryItem(
@@ -1107,13 +1107,13 @@ class _Stage3CustomizationState extends State<Stage3Customization>
 
         // Generate Button
         WaveAnimatedButton(
-          text: "Generate Bathroom AI",
+          text: "Generate Office AI",
           icon: Icons.auto_awesome_rounded,
           onTap: () {
             HapticFeedback.heavyImpact();
             widget.onGenerate(
               _selectedWater,
-              _selectedWall, 
+              _selectedDesk,
               _selectedLighting,
               _naturalLight,
               _promptController.text,
@@ -1251,7 +1251,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
     );
   }
 
-  Widget _buildGenericCard(TileOption item, bool isSelected, Function(String) onSelect) {
+  Widget _buildGenericCard(OptionItem item, bool isSelected, Function(String) onSelect) {
     return GestureDetector(
       onTap: () {
         HapticFeedback.selectionClick();
@@ -1309,7 +1309,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   }
 
   // ============================================================
-  // DEPTH SELECTOR (Removed/Hidden as Not Applicable to Bathroom)
+  // DEPTH SELECTOR (Removed/Hidden as Not Applicable to Office)
   // ============================================================
   Widget _buildDepthSelector() {
     return const SizedBox.shrink();
@@ -1718,9 +1718,9 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         .color;
   }
 
-  Color _getTileColor() {
-    return _walls
-        .firstWhere((w) => w.name == _selectedWall, orElse: () => _walls.first)
+  Color _getDeskColor() {
+    return _desks
+        .firstWhere((w) => w.name == _selectedDesk, orElse: () => _desks.first)
         .color;
   }
 
@@ -1776,7 +1776,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                           ),
                         ),
                       ),
-                      Container(color: _getTileColor().withValues(alpha: 0.08)),
+                      Container(color: _getDeskColor().withValues(alpha: 0.08)),
                       Container(
                         decoration: BoxDecoration(
                           gradient: RadialGradient(
@@ -1800,7 +1800,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              "$_selectedVanity Bathroom",
+                              "$_selectedSeating Office",
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 18,
@@ -1809,7 +1809,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              "$_selectedWall • $_selectedLighting",
+                              "$_selectedDesk • $_selectedLighting",
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.4),
                                 fontSize: 13,
@@ -1833,11 +1833,11 @@ class _Stage3CustomizationState extends State<Stage3Customization>
 // ============================================================
 // DATA CLASSES
 // ============================================================
-class TileOption {
+class OptionItem {
   final String name;
   final Color color;
   final IconData icon;
-  const TileOption(this.name, this.color, this.icon);
+  const OptionItem(this.name, this.color, this.icon);
 }
 
 class LightingOption {

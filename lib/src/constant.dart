@@ -1,5 +1,5 @@
 // lib/src/constant.dart
-// RevenueCat + helper premium for Bathroom AI (iOS + Android ready)
+// RevenueCat + helper premium for Office AI (iOS + Android ready)
 
 import 'dart:async';
 import 'dart:io';
@@ -10,7 +10,7 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:bathroom_ai/core/constants/app_colors.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
 import 'credits_vault.dart';
 import 'mypaywall.dart';
 
@@ -20,12 +20,12 @@ const amazonApiKey = 'amazon_api_key'; // Android (Amazon)
 const appleApiKey = 'appl_SsIjuhJCVVgEdMwVGdcyzgRpoie'; // iOS
 
 const appId =
-    'appkit7119798'; // Bathroom AI identifier (Keep same unless specific one provided)
+    'appkit7119798'; // Office AI identifier (Keep same unless specific one provided)
 
-const entitlementKey = 'bathroom'; // Generic entitlement key
+const entitlementKey = 'office'; // Generic entitlement key
 const int kPremiumDailyLimit = 10;
 
-const tokenPack5Id = 'ai.bathroom.token5';
+const tokenPack5Id = 'ai.office.token5';
 const String kToken5ProductId = tokenPack5Id;
 
 const String kPrivacyPolicyUrl = 'https://appsbylily.com/privacy.html';
@@ -41,7 +41,7 @@ ValueListenable<int> get tokenBalanceListenable => _tokenBalance;
 StreamSubscription<int>? _tokenSubscription;
 
 // =================== TOTAL GENERATION COUNT ===================
-const String _kTotalGenerationKey = 'bathroom_ai_total_generations';
+const String _kTotalGenerationKey = 'office_ai_total_generations';
 
 Future<int> getTotalGenerationCount() async {
   final prefs = await SharedPreferences.getInstance();
@@ -55,7 +55,7 @@ Future<void> incrementTotalGenerationCount() async {
 }
 
 // =================== DEVELOPER MODE (Debug Only) ===================
-const String _kDevModeKey = 'bathroom_developer_mode_enabled';
+const String _kDevModeKey = 'office_developer_mode_enabled';
 bool _devModeEnabled = false;
 
 /// Check if developer mode is enabled (bypasses premium checks for testing)
@@ -124,7 +124,7 @@ Future<void> debugSetFreeUser() async {
 bool _paywallShowing = false;
 const _justPurchasedKey = 'just_purchased_ms';
 const _suppressMinutesAfterPurchase = 10;
-const _kPremiumDailyKeyPrefix = 'bathroom_ai_premium_daily_';
+const _kPremiumDailyKeyPrefix = 'office_ai_premium_daily_';
 
 // =================== INIT ===================
 Future<void> initRevenueCat() async {
@@ -200,11 +200,11 @@ Future<bool> presentPaywallGuarded(
   _paywallShowing = true;
 
   try {
-    debugPrint('🟢 Opening Bathroom AI paywall (forceLoading: $forceLoading)...');
+    debugPrint('🟢 Opening Office AI paywall (forceLoading: $forceLoading)...');
     await Navigator.of(context).push(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => BathroomAIPaywall(forceLoading: forceLoading),
+        builder: (_) => OfficeAIPaywall(forceLoading: forceLoading),
       ),
     );
 

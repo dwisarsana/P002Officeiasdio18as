@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:bathroom_ai/core/storage/storage_service.dart';
-import 'package:bathroom_ai/core/theme/app_theme.dart';
-import 'package:bathroom_ai/features/splash/splash_screen.dart';
-import 'package:bathroom_ai/src/constant.dart';
+import 'package:office_ai/core/storage/storage_service.dart';
+import 'package:office_ai/core/theme/app_theme.dart';
+import 'package:office_ai/features/splash/splash_screen.dart';
+import 'package:office_ai/src/constant.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,21 +26,21 @@ void main() async {
     ),
   );
 
-  runApp(const BathroomAIApp());
+  runApp(const OfficeAIApp());
 }
 
-class BathroomAIApp extends StatefulWidget {
-  const BathroomAIApp({super.key});
+class OfficeAIApp extends StatefulWidget {
+  const OfficeAIApp({super.key});
 
   static void toggleTheme(BuildContext context) {
-    context.findAncestorStateOfType<_BathroomAIAppState>()?.toggleTheme();
+    context.findAncestorStateOfType<_OfficeAIAppState>()?.toggleTheme();
   }
 
   @override
-  State<BathroomAIApp> createState() => _BathroomAIAppState();
+  State<OfficeAIApp> createState() => _OfficeAIAppState();
 }
 
-class _BathroomAIAppState extends State<BathroomAIApp> {
+class _OfficeAIAppState extends State<OfficeAIApp> {
   ThemeMode _themeMode = ThemeMode.light;
 
   @override
@@ -66,7 +66,7 @@ class _BathroomAIAppState extends State<BathroomAIApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Bathroom AI',
+      title: 'Office AI',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

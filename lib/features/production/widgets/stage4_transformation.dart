@@ -4,10 +4,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/replicate_nano_banana_service_multi.dart';
-import 'package:bathroom_ai/src/constant.dart';
-import 'package:bathroom_ai/widgets/atmospheric_background.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
+import 'package:office_ai/replicate_nano_banana_service_multi.dart';
+import 'package:office_ai/src/constant.dart';
+import 'package:office_ai/widgets/atmospheric_background.dart';
 
 class Stage4Transformation extends StatefulWidget {
   final File originalImage;
