@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
 
 /// Atmospheric Background — Cyber-Arctic Luxe ambiance
 class AtmosphericBackground extends StatelessWidget {

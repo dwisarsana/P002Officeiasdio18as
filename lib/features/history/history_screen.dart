@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/core/storage/storage_service.dart';
-import 'package:bathroom_ai/features/result/result_screen.dart';
-import 'package:bathroom_ai/widgets/aqua_glass_container.dart';
-import 'package:bathroom_ai/widgets/atmospheric_background.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
+import 'package:office_ai/core/storage/storage_service.dart';
+import 'package:office_ai/features/result/result_screen.dart';
+import 'package:office_ai/widgets/aqua_glass_container.dart';
+import 'package:office_ai/widgets/atmospheric_background.dart';
 import 'dart:ui';
 import 'dart:io';
 
@@ -226,7 +226,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          item['bathroom_style'] ?? 'Bespoke Design',
+                          item['office_style'] ?? 'Bespoke Design',
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w900,

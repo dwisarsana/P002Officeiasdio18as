@@ -66,7 +66,7 @@ class GenerationConfig {
   );
 
   /// Preset: Balanced - preserves layout but allows material changes.
-  /// Default for bathroom redesign.
+  /// Default for office redesign.
   factory GenerationConfig.balanced() => const GenerationConfig(
     structureStrength: 0.92,
     imageStrength: 0.85,
@@ -112,18 +112,18 @@ class ReplicateNanoBananaService {
   final _client = http.Client();
   final SafePromptFilter _filter;
 
-  /// Builds an optimized prompt for bathroom image-to-image generation.
-  static String buildBathroomPrompt({required Map<String, dynamic> config}) {
+  /// Builds an optimized prompt for office image-to-image generation.
+  static String buildOfficePrompt({required Map<String, dynamic> config}) {
     final parts = <String>[];
 
     // ── Structure Preservation Prefix ──
     parts.add(
-      'Highly detailed professional interior photography of a renovated bathroom. '
+      'Highly detailed professional interior photography of a renovated office. '
       'Preserve the exact same room dimensions, camera angle, and perspective from the original photo.',
     );
 
     // ── Style ──
-    final style = config['bathroom_style'] as String? ?? 'Modern';
+    final style = config['office_style'] as String? ?? 'Modern';
     parts.add('Apply a premium $style design aesthetic.');
 
     // ── Wall Finish ──
@@ -183,7 +183,7 @@ class ReplicateNanoBananaService {
     // ── Quality & Consistency Suffix ──
     parts.add(
       'Clean architectural photography, cinematic lighting, realistic textures, '
-      '8K resolution, masterpiece quality, no distortions, no furniture outside of bathroom items.',
+      '8K resolution, masterpiece quality, no distortions, no furniture outside of office items.',
     );
 
     return parts.join(' ');
@@ -241,9 +241,9 @@ class ReplicateNanoBananaService {
     return 'data:image/jpeg;base64,$b64';
   }
 
-  /// Generates a bathroom redesign image using image-to-image transformation.
+  /// Generates a office redesign image using image-to-image transformation.
   ///
-  /// [images] - Source bathroom photo(s) as byte arrays.
+  /// [images] - Source office photo(s) as byte arrays.
   /// [prompt] - Text description of desired changes.
   /// [config] - Generation parameters controlling similarity to original.
   Future<String?> generateMultiBytes({

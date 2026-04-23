@@ -4,20 +4,20 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/core/storage/storage_service.dart';
-import 'package:bathroom_ai/features/result/result_screen.dart';
-import 'package:bathroom_ai/mock/mock_bathroom_styles.dart';
-import 'package:bathroom_ai/mock/mock_decor_types.dart';
-import 'package:bathroom_ai/src/constant.dart';
-import 'package:bathroom_ai/widgets/atmospheric_background.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
+import 'package:office_ai/core/storage/storage_service.dart';
+import 'package:office_ai/features/result/result_screen.dart';
+import 'package:office_ai/mock/mock_office_styles.dart';
+import 'package:office_ai/mock/mock_decor_types.dart';
+import 'package:office_ai/src/constant.dart';
+import 'package:office_ai/widgets/atmospheric_background.dart';
 
 // Import Stages
 import 'widgets/stage1_import.dart';
 import 'widgets/stage2_structure.dart';
 import 'widgets/stage3_customization.dart';
 import 'widgets/stage4_transformation.dart';
-import 'package:bathroom_ai/core/storage/file_persistence_service.dart';
+import 'package:office_ai/core/storage/file_persistence_service.dart';
 
 class ProductionFlow extends StatefulWidget {
   const ProductionFlow({super.key});
@@ -30,7 +30,7 @@ class _ProductionFlowState extends State<ProductionFlow> with TickerProviderStat
   int _currentStage = 0;
 
   // Selection State
-  BathroomStyle? _selectedStyle;
+  OfficeStyle? _selectedStyle;
   String _generatedPrompt = '';
   File? _originalImage;
 
@@ -283,7 +283,7 @@ class _ProductionFlowState extends State<ProductionFlow> with TickerProviderStat
           key: const ValueKey(1),
           onSelect: (style) {
             setState(() => _selectedStyle = style);
-            StorageService().setString(StorageService.keySelectedBathroomStyle, style.id);
+            StorageService().setString(StorageService.keySelectedOfficeStyle, style.id);
             _nextStage();
           },
         );

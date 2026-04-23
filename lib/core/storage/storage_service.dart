@@ -17,13 +17,13 @@ class StorageService {
   static const String keyThemeMode = 'theme_mode';
   static const String keyResortMode = 'resort_mode';
   static const String keyIsPremium = 'is_premium_mock';
-  static const String keySelectedBathroomStyle = 'selected_bathroom_style';
+  static const String keySelectedOfficeStyle = 'selected_office_style';
   static const String keySelectedDecorType = 'selected_decor_type';
   static const String keySelectedFlooringMaterial = 'selected_flooring_material';
   static const String keyLightingMode = 'lighting_mode';
   static const String keyNaturalLight = 'natural_light';
   // Legacy aliases
-  static const String keySelectedPoolStyle = keySelectedBathroomStyle;
+  static const String keySelectedPoolStyle = keySelectedOfficeStyle;
   static const String keySelectedWaterType = keySelectedDecorType;
   static const String keySelectedTileMaterial = keySelectedFlooringMaterial;
   static const String keyWaterClarity = keyNaturalLight;

@@ -1,10 +1,10 @@
 // lib/src/mypaywall.dart
-// Bathroom AI — Premium Paywall Screen
+// Office AI — Premium Paywall Screen
 
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'credits_vault.dart';
@@ -16,15 +16,15 @@ import 'constant.dart'
         kPrivacyPolicyUrl,
         kTermsOfUseUrl;
 
-class BathroomAIPaywall extends StatefulWidget {
+class OfficeAIPaywall extends StatefulWidget {
   final bool forceLoading;
-  const BathroomAIPaywall({super.key, this.forceLoading = false});
+  const OfficeAIPaywall({super.key, this.forceLoading = false});
 
   @override
-  State<BathroomAIPaywall> createState() => _BathroomAIPaywallState();
+  State<OfficeAIPaywall> createState() => _OfficeAIPaywallState();
 }
 
-class _BathroomAIPaywallState extends State<BathroomAIPaywall>
+class _OfficeAIPaywallState extends State<OfficeAIPaywall>
     with SingleTickerProviderStateMixin {
   Offerings? _offerings;
   StoreProduct? _token5;
@@ -123,7 +123,7 @@ class _BathroomAIPaywallState extends State<BathroomAIPaywall>
       if (isPro) {
         if (Navigator.canPop(context)) Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Welcome to Bathroom AI Premium!')),
+          const SnackBar(content: Text('Welcome to Office AI Premium!')),
         );
       }
     } catch (e) {
@@ -329,7 +329,7 @@ class _BathroomAIPaywallState extends State<BathroomAIPaywall>
           ),
           const SizedBox(height: 24),
           const Text(
-            'Bathroom AI Premium',
+            'Office AI Premium',
             style: TextStyle(
               color: AppColors.textMain,
               fontSize: 26,
@@ -339,14 +339,14 @@ class _BathroomAIPaywallState extends State<BathroomAIPaywall>
           ),
           const SizedBox(height: 8),
           Text(
-            'Transform your bathroom with unlimited AI power and exclusive interior designs.',
+            'Transform your office with unlimited AI power and exclusive interior designs.',
             style: TextStyle(color: AppColors.textMain.withValues(alpha: 0.6), fontSize: 15),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 40),
 
           _sectionTitle('Premium Features'),
-          _feature(CupertinoIcons.infinite, 'Unlimited bathroom designs'),
+          _feature(CupertinoIcons.infinite, 'Unlimited office designs'),
           _feature(
             CupertinoIcons.paintbrush,
             'Access all 50+ Premium interior styles',

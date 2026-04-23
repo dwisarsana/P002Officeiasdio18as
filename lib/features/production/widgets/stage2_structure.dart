@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:vector_math/vector_math_64.dart' show Vector3;
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/mock/mock_bathroom_styles.dart';
-import 'package:bathroom_ai/widgets/aqua_glass_container.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
+import 'package:office_ai/mock/mock_office_styles.dart';
+import 'package:office_ai/widgets/aqua_glass_container.dart';
 import 'dart:ui';
 
 class Stage2Structure extends StatefulWidget {
-  final Function(BathroomStyle) onSelect;
+  final Function(OfficeStyle) onSelect;
   const Stage2Structure({super.key, required this.onSelect});
 
   @override
@@ -83,9 +83,9 @@ class _Stage2StructureState extends State<Stage2Structure> {
         Expanded(
           child: PageView.builder(
             controller: _pageController,
-            itemCount: mockBathroomStyles.length,
+            itemCount: mockOfficeStyles.length,
             itemBuilder: (context, index) {
-              final style = mockBathroomStyles[index];
+              final style = mockOfficeStyles[index];
               final difference = index - _currentPageValue;
               final scale = 1.0 - (difference.abs() * 0.1).clamp(0.0, 0.15);
               final opacity = 1.0 - (difference.abs() * 0.4).clamp(0.0, 0.5);
@@ -101,7 +101,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
                         HapticFeedback.mediumImpact();
                         widget.onSelect(style);
                       },
-                      child: _buildBathroomCard(style, index),
+                      child: _buildOfficeCard(style, index),
                     ),
                   ),
                 ),
@@ -116,7 +116,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
             padding: const EdgeInsets.only(bottom: 40),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children: List.generate(mockBathroomStyles.length, (index) {
+              children: List.generate(mockOfficeStyles.length, (index) {
                 final isCurrent = (index - _currentPageValue).abs() < 0.5;
                 return AnimatedContainer(
                   duration: 300.ms,
@@ -137,7 +137,7 @@ class _Stage2StructureState extends State<Stage2Structure> {
     );
   }
 
-  Widget _buildBathroomCard(BathroomStyle style, int index) {
+  Widget _buildOfficeCard(OfficeStyle style, int index) {
     final cardColors = [
       const Color(0xFF0EA5E9),
       const Color(0xFF8B5CF6),

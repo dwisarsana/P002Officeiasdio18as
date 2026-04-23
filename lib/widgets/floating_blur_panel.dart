@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
 
 class FloatingBlurPanel extends StatelessWidget {
   final Widget child;

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark, // Making both themes dark for cohesive Cyber-Arctic feel
+      brightness: Brightness.dark, // Using dark theme for sleek corporate vibe
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: ColorScheme.dark(
@@ -16,23 +16,23 @@ class AppTheme {
         tertiary: AppColors.primary,
         onSurface: AppColors.textMain,
       ),
-      textTheme: GoogleFonts.dmSansTextTheme().copyWith(
-        displayLarge: GoogleFonts.raleway(
-          fontWeight: FontWeight.w900,
+      textTheme: GoogleFonts.interTextTheme().copyWith(
+        displayLarge: GoogleFonts.outfit(
+          fontWeight: FontWeight.w800,
           color: AppColors.textMain,
           letterSpacing: -1.0,
         ),
-        displayMedium: GoogleFonts.raleway(
-          fontWeight: FontWeight.w800,
+        displayMedium: GoogleFonts.outfit(
+          fontWeight: FontWeight.w700,
           color: AppColors.textMain,
           letterSpacing: -0.5,
         ),
-        titleLarge: GoogleFonts.raleway(
-          fontWeight: FontWeight.w700,
+        titleLarge: GoogleFonts.outfit(
+          fontWeight: FontWeight.w600,
           color: AppColors.textMain,
         ),
-        bodyLarge: GoogleFonts.dmSans(color: AppColors.textMain),
-        bodyMedium: GoogleFonts.dmSans(color: AppColors.textSecondary),
+        bodyLarge: GoogleFonts.inter(color: AppColors.textMain),
+        bodyMedium: GoogleFonts.inter(color: AppColors.textSecondary),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -42,14 +42,14 @@ class AppTheme {
         titleTextStyle: TextStyle(
           color: AppColors.textMain,
           fontSize: 18,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 1.5,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 1.0,
         ),
       ),
     );
   }
 
   static ThemeData get darkTheme {
-    return lightTheme; // Using same theme for consistency in this total redesign
+    return lightTheme; // Consistency in corporate redesign
   }
 }

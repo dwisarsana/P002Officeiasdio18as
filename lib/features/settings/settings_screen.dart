@@ -2,10 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/widgets/aqua_glass_container.dart';
-import 'package:bathroom_ai/widgets/atmospheric_background.dart';
-import 'package:bathroom_ai/src/constant.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
+import 'package:office_ai/widgets/aqua_glass_container.dart';
+import 'package:office_ai/widgets/atmospheric_background.dart';
+import 'package:office_ai/src/constant.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:ui';
 
@@ -475,7 +475,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "Bathroom AI Studio v1.2.5",
+                  "Office AI Studio v1.2.5",
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.2),
                     fontSize: 11,

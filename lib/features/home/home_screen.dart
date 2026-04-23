@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/features/production/production_flow.dart';
-import 'package:bathroom_ai/features/history/history_screen.dart';
-import 'package:bathroom_ai/features/settings/settings_screen.dart';
-import 'package:bathroom_ai/mock/mock_bathroom_styles.dart';
-import 'package:bathroom_ai/widgets/aqua_glass_container.dart';
-import 'package:bathroom_ai/widgets/atmospheric_background.dart';
-import 'package:bathroom_ai/widgets/infinity_comparison_slider.dart';
-import 'package:bathroom_ai/widgets/wave_animated_button.dart';
-import 'package:bathroom_ai/src/constant.dart';
+import 'package:office_ai/core/constants/app_colors.dart';
+import 'package:office_ai/features/production/production_flow.dart';
+import 'package:office_ai/features/history/history_screen.dart';
+import 'package:office_ai/features/settings/settings_screen.dart';
+import 'package:office_ai/mock/mock_office_styles.dart';
+import 'package:office_ai/widgets/aqua_glass_container.dart';
+import 'package:office_ai/widgets/atmospheric_background.dart';
+import 'package:office_ai/widgets/infinity_comparison_slider.dart';
+import 'package:office_ai/widgets/wave_animated_button.dart';
+import 'package:office_ai/src/constant.dart';
 import 'dart:ui';
 
 class HomeScreen extends StatefulWidget {
@@ -322,9 +322,9 @@ class _HomeScreenState extends State<HomeScreen>
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: mockBathroomStyles.length,
+        itemCount: mockOfficeStyles.length,
         itemBuilder: (context, index) {
-          final style = mockBathroomStyles[index];
+          final style = mockOfficeStyles[index];
           return Container(
             width: 190,
             margin: const EdgeInsets.only(right: 20),
